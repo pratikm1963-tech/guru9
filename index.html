@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>मातेश्वरी ज्योतिष पीठ फलादेश संस्थान</title>
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --dark-gold: #AA7C11;
+            --deep-red: #8B0000;
+            --bright-red: #B22222;
+            --bg-dark: #1A0505;
+            --card-bg: #2D0D0D;
+            --text-light: #FFF8DC;
+            --text-muted: #E6C280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-gold);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px dashed var(--primary-gold);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--primary-gold);
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .protocol-badge {
+            display: inline-block;
+            background: var(--deep-red);
+            color: var(--primary-gold);
+            padding: 3px 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            border: 1px solid var(--primary-gold);
+            margin-top: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            color: var(--primary-gold);
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            background: #401515;
+            border: 1px solid var(--dark-gold);
+            color: white;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.4);
+        }
+
+        .grid-planets {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .planet-row {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px;
+            border-radius: 6px;
+            border-left: 3px solid var(--bright-red);
+        }
+
+        .planet-row.exalted-active {
+            border-left-color: var(--primary-gold);
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            cursor: pointer;
+        }
+
+        .checkbox-label input {
+            width: auto;
+        }
+
+        button.btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--deep-red), var(--bright-red));
+            color: var(--text-light);
+            border: 1px solid var(--primary-gold);
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        button.btn-submit:hover {
+            background: linear-gradient(135deg, var(--bright-red), #ff3333);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .output-box {
+            margin-top: 25px;
+            border-top: 2px dashed var(--primary-gold);
+            padding-top: 20px;
+            display: none;
+        }
+
+        .output-box.active {
+            display: block;
+        }
+
+        .result-section {
+            background: #220606;
+            border: 1px solid var(--dark-gold);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .result-section h3 {
+            color: var(--primary-gold);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #441111;
+            padding-bottom: 4px;
+        }
+
+        .prediction-text {
+            white-space: pre-line;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .reference-tag {
+            display: inline-block;
+            background: #3a1c1c;
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            padding: 2px 8px;
+            margin: 3px;
+            border-radius: 4px;
+            border: 1px solid #5c2c2c;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>मातेश्वरी ज्योतिष पीठ फलादेश संस्थान</h1>
+        <p>Core Engine - Master Code 108.0 Ultra Custom</p>
+        <span class="protocol-badge">सुरक्षा प्रोटोकॉल: अभय कवच (Abhay Kavach)</span>
+    </header>
+
+    <div class="form-group">
+        <label for="userAge">आयु (Age)</label>
+        <input type="number" id="userAge" value="22" min="1" max="120">
+    </div>
+
+    <div class="form-group">
+        <label for="userLang">भाषा (Language)</label>
+        <select id="userLang">
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="en">English</option>
+        </select>
+    </div>
+
+    <h2 style="color: var(--primary-gold); font-size: 1.1rem; margin-top: 15px;">ग्रहीय स्थिति स्पष्टीकरण (9 Planets × 12 Houses)</h2>
+    
+    <div class="grid-planets">
+        <!-- सूर्य -->
+        <div class="planet-row">
+            <label for="p_sun">सूर्य (Sun)</label>
+            <select id="p_sun"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10" selected>10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+            <label class="checkbox-label"><input type="checkbox" id="d_sun_ex"> उच्च का है (Exalted)</label>
+            <label class="checkbox-label"><input type="checkbox" id="d_sun_de"> नीच का है (Debilitated)</label>
+        </div>
+        <!-- चंद्रमा -->
+        <div class="planet-row">
+            <label for="p_moon">चंद्रमा (Moon)</label>
+            <select id="p_moon"><option value="1" selected>1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+        </div>
+        <!-- मंगल -->
+        <div class="planet-row">
+            <label for="p_mars">मंगल (Mars)</label>
+            <select id="p_mars"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6" selected>6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+        </div>
+        <!-- बुध -->
+        <div class="planet-row">
+            <label for="p_mercury">बुध (Mercury)</label>
+            <select id="p_mercury"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10" selected>10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+        </div>
+        <!-- गुरु -->
+        <div class="planet-row">
+            <label for="p_jupiter">गुरु (Jupiter)</label>
+            <select id="p_jupiter"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9" selected>9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+            <label class="checkbox-label"><input type="checkbox" id="d_jupiter_ex"> उच्च का है (Exalted)</label>
+            <label class="checkbox-label"><input type="checkbox" id="d_jupiter_de"> नीच का है (Debilitated)</label>
+        </div>
+        <!-- शुक्र -->
+        <div class="planet-row">
+            <label for="p_venus">शुक्र (Venus)</label>
+            <select id="p_venus"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4" selected>4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+            <label class="checkbox-label"><input type="checkbox" id="d_venus_ex"> उच्च का है (Exalted)</label>
+        </div>
+        <!-- शनि -->
+        <div class="planet-row">
+            <label for="p_saturn">शनि (Saturn)</label>
+            <select id="p_saturn"><option value="1" selected>1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+            <label class="checkbox-label"><input type="checkbox" id="d_saturn_ex" checked> उच्च का है (Exalted)</label>
+            <label class="checkbox-label"><input type="checkbox" id="d_saturn_de"> नीच का है (Debilitated)</label>
+        </div>
+        <!-- राहु -->
+        <div class="planet-row">
+            <label for="p_rahu">राहु (Rahu)</label>
+            <select id="p_rahu"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3" selected>3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9">9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+        </div>
+        <!-- केतु -->
+        <div class="planet-row">
+            <label for="p_ketu">केतु (Ketu)</label>
+            <select id="p_ketu"><option value="1">1 भाव</option><option value="2">2 भाव</option><option value="3">3 भाव</option><option value="4">4 भाव</option><option value="5">5 भाव</option><option value="6">6 भाव</option><option value="7">7 भाव</option><option value="8">8 भाव</option><option value="9" selected>9 भाव</option><option value="10">10 भाव</option><option value="11">11 भाव</option><option value="12">12 भाव</option></select>
+        </div>
+    </div>
+
+    <button class="btn-submit" onclick="runMateshwariEngine()">फलादेश प्राप्त करें (Generate Prediction)</button>
+
+    <!-- आउटपुट डिस्प्ले -->
+    <div class="output-box" id="outputBox">
+        <div class="result-section">
+            <h3>ग्रहीय मैपिंग विश्लेषण (Core Line)</h3>
+            <div class="prediction-text" id="resCoreLine" style="font-weight: bold; color: var(--primary-gold);"></div>
+        </div>
+
+        <div class="result-section">
+            <h3>महा-योग एवं विस्तृत फलादेश (Career & Destiny Guidance)</h3>
+            <div class="prediction-text" id="resGuidance"></div>
+        </div>
+
+        <div class="result-section">
+            <h3>ग्रंथ संदर्भ सूची (Text References)</h3>
+            <div id="resReferences"></div>
+        </div>
+
+        <div class="result-section">
+            <h3>दिव्य उपाय (Remedies)</h3>
+            <div class="prediction-text" id="resRemedies" style="color: #ff9999;"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 मातेश्वरी ज्योतिष पीठ फलादेश संस्थान • वर्शन 108.3</p>
+    </footer>
+</div>
+
+<script>
+    // 15 क्लासिकल टेक्स्ट्स का डेटाबेस
+    const ASTRO_TEXTS_DB = {
+        1: "Brihat Parashara Hora Shastra", 2: "Phaladeepika", 3: "Saravali", 
+        4: "Chamatkara Chintamani", 5: "Bhrigu Samhita", 6: "Mansagari", 
+        7: "Jataka Parijata", 8: "Uttara Kalamrita", 9: "Prasna Marga", 
+        10: "Yavana Jataka", 11: "Tajika Neelakanthi", 12: "Lal Kitab", 
+        13: "Laghu Parashari", 14: "Muhurta Chintamani", 15: "Jataka Alankara"
+    };
+
+    // अपवाद एवं महा-योग डेटाबेस
+    const ASTRO_EXCEPTIONS_DB = {
+        yogas: {
+            shashaYoga: { hi: "★ विशेष शश महापुरुष योग: शनि अपनी स्वराशि या उच्च राशि में केंद्र में है। जीवन में अपार सत्ता, संगठन क्षमता और स्थायी साम्राज्य की प्राप्ति होगी।", en: "★ Special Shasha Mahapurusha Yoga: Saturn brings immense organizational power and permanent authority.", ref: [1, 2, 7] },
+            malavyaYoga: { hi: "★ विशेष मालव्य महापुरुष योग: शुक्र केंद्र में बलवान है। मीडिया, विलासिता, कला या अंतरराष्ट्रीय व्यापार में शीर्ष सफलता और वाहन-भवन का पूर्ण सुख।", en: "★ Special Malavya Mahapurusha Yoga: Venus ensures top success in media, luxury, or international trade.", ref: [1, 3, 7] },
+            ruchakaYoga: { hi: "★ विशेष रुचक महापुरुष योग: मंगल केंद्र में स्वराशि या उच्च का है। सेना, पुलिस, जमीन-जायदाद या तकनीकी नेतृत्व में सर्वोच्च शिखर पर पहुंचेंगे।", en: "★ Special Ruchaka Mahapurusha Yoga: Mars grants peak success in defense, real estate, or technical leadership.", ref: [1, 2, 3] },
+            budhadityaYoga: { hi: "★ विशेष बुधादित्य योग: सूर्य और बुध की युति। तीव्र तार्किक क्षमता, प्रशासनिक सूझबूझ और मैनेजमेंट के क्षेत्र में असाधारण सफलता।", en: "★ Special Budhaditya Yoga: Sun-Mercury conjunction grants high logical abilities and managerial success.", ref: [1, 4] },
+            gajakesariYoga: { hi: "★ विशेष गजकेसरी योग: गुरु और चंद्रमा का शुभ संबंध। समाज में अत्यधिक मान-सम्मान, अटूट धन और उच्च शिक्षण संस्थानों में नेतृत्व का अवसर।", en: "★ Special Gajakesari Yoga: Jupiter-Moon connection brings immense respect, wealth, and educational leadership.", ref: [1, 7, 9] },
+            vipreetRajyoga: { hi: "★ अपवाद (विपरीत राजयोग): त्रिक भावों (6, 8, 12) के स्वामी इन्हीं भावों में हैं। भारी संघर्ष या विपरीत परिस्थितियों के बाद अचानक अप्रत्याशित बड़ी सफलता मिलेगी।", en: "★ Exception (Vipreet Rajyoga): Sudden extraordinary success triggered by challenging or unexpected situations.", ref: [2, 8] }
+        },
+        dignities: {
+            sun: {
+                exalted: { hi: "◆ अपवाद (उच्च का सूर्य): आत्मविश्वास का चरम शिखर, सरकारी या शीर्ष प्रशासनिक पद पर बिना किसी बाधा के आसीन होने के मजबूत योग।", en: "◆ Exalted Sun: Ultimate self-confidence, strong indicators for top administrative or government posts.", ref: [1, 2] },
+                debilitated: { hi: "◆ अपवाद (नीच का सूर्य): आत्मविश्वास में उतार-चढ़ाव संभव। करियर में वरिष्ठ अधिकारियों से तालमेल बिठाना होगा। नित्य सूर्य को अर्घ्य दें।", en: "◆ Debilitated Sun: Fluctuations in confidence. Focus on building better relations with seniors.", ref: [1, 4] }
+            },
+            jupiter: {
+                exalted: { hi: "◆ अपवाद (उच्च का गुरु): असीम ज्ञान, दैवीय कृपा, परामर्श (Consultancy), शिक्षा या बड़े वित्तीय संस्थानों में सर्वोच्च सलाहकार बनने के योग।", en: "◆ Exalted Jupiter: Divine grace, potential to become a top consultant or advisor in elite financial sectors.", ref: [1, 7] },
+                debilitated: { hi: "◆ अपवाद (नीच का गुरु): ज्ञान व्यावहारिक होने में समय लगेगा। मेहनत का फल किश्तों में मिलेगा, लेकिन धैर्य रखने पर बड़ी सफलता संभव है।", en: "◆ Debilitated Jupiter: Wisdom matures with experience. Success comes in phases, stay persistent.", ref: [2, 5] }
+            },
+            saturn: {
+                exalted: { hi: "◆ अपवाद (उच्च का शनि): न्यायप्रियता, अदम्य धैर्य, कानून, न्याय प्रणाली, कंस्ट्रक्शन या लॉजिस्टिक्स में वैश्विक स्तर की सफलता।", en: "◆ Exalted Saturn: Extreme patience, global-level success in judiciary, construction, or supply-chain logistics.", ref: [1, 8] },
+                debilitated: { hi: "◆ अपवाद (नीच का शनि): कार्यक्षेत्र में आलस्य या देरी से बचें। अनुशासन ही आपके भाग्य उदय का एकमात्र मंत्र है।", en: "◆ Debilitated Saturn: Avoid procrastination. Hard-core discipline is your only key to success.", ref: [2, 12] }
+            }
+        }
+    };
+
+    // 108 ग्रहीय भावों का पूर्ण डेटाबेस
+    const PLANETARY_HOUSES_DB = {
+        sun: {
+            1: { hi: "प्रथम भाव में सूर्य: प्रशासनिक क्षमता, नेतृत्व और सरकारी क्षेत्र में बड़ी सफलता।", en: "Strong administrative capacity, leadership, and success in governance.", ref: [1, 2] },
+            2: { hi: "द्वितीय भाव में सूर्य: पैतृक संपत्ति का लाभ, वाणी में तेज, वित्तीय स्थिरता।", en: "Wealth from paternal sources, commanding speech, financial stability.", ref: [1, 4] },
+            3: { hi: "तृतीय भाव में सूर्य: पराक्रम में वृद्धि, भाइयों का सहयोग, साहसी व्यक्तित्व।", en: "High courage, support from siblings, valorous personality.", ref: [3, 6] },
+            4: { hi: "चतुर्थ भाव में सूर्य: भूमि-भवन का सुख, समाज में मान-सम्मान, माता का सहयोग।", en: "Gains in property, high social status, maternal support.", ref: [2, 5] },
+            5: { hi: "पंचम भाव में सूर्य: तीक्ष्ण बुद्धि, विद्या और उच्च शिक्षा में सफलता।", en: "Sharp intellect, success in education and higher learning.", ref: [1, 7] },
+            6: { hi: "षष्ठ भाव में सूर्य: शत्रुओं पर विजय (शत्रुहंता), प्रतियोगी परीक्षाओं में सफलता।", en: "Victory over competitors, success in competitive exams.", ref: [2, 3] },
+            7: { hi: "सप्तम भाव में सूर्य: व्यवसाय में स्वतंत्र निर्णय, नेतृत्वकारी जीवनसाथी।", en: "Independent business decisions, leadership qualities in partner.", ref: [4, 8] },
+            8: { hi: "अष्टम भाव में सूर्य: गूढ़ विज्ञान और रिसर्च में रुचि, अचानक धन लाभ की संभावना।", en: "Interest in research, occult sciences, and sudden gains.", ref: [5, 9] },
+            9: { hi: "नवम भाव में सूर्य: भाग्य का उदय, धार्मिक यात्राएं, उच्च प्रशासनिक पद।", en: "Rise of fortune, spiritual journeys, high administrative ranks.", ref: [1, 2] },
+            10: { hi: "दशम भाव में सूर्य: कुलदीपक योग, करियर में सर्वोच्च शिखर, राजनीति में लाभ।", en: "Peak of career success, political benefits, immense authority.", ref: [2, 10] },
+            11: { hi: "एकादश भाव में सूर्य: आय के अनेक स्रोत, बड़े नेटवर्क से लाभ, महत्वाकांक्षाओं की पूर्ति।", en: "Multiple sources of income, gains from large networks.", ref: [3, 11] },
+            12: { hi: "द्वादश भाव में सूर्य: विदेशी संबंधों से लाभ, आध्यात्मिक उन्नति, दूरस्थ स्थानों पर करियर।", en: "Gains from foreign connections, spiritual growth, long-distance career.", ref: [6, 12] }
+        },
+        moon: {
+            1: { hi: "प्रथम भाव में चंद्रमा: अत्यंत आकर्षक व्यक्तित्व, संवेदनशील मन, कला और रचनात्मकता में रुचि।", en: "Highly attractive personality, sensitive mind, inclination towards arts.", ref: [1, 3] },
+            2: { hi: "द्वितीय भाव में चंद्रमा: मधुर वाणी, संचित धन की वृद्धि, पारिवारिक सुख।", en: "Sweet speech, growth of accumulated wealth, family happiness.", ref: [2, 5] },
+            3: { hi: "तृतीय भाव में चंद्रमा: कलात्मक झुकाव, छोटी यात्राओं से लाभ, चंचल स्वभाव।", en: "Artistic inclination, benefits from short travels, restless nature.", ref: [3, 6] },
+            4: { hi: "चतुर्थ भाव में चंद्रमा: मानसिक शांति, माता का असीम स्नेह, गृह सुख उत्तम।", en: "Mental peace, immense maternal love, excellent domestic comfort.", ref: [1, 2] },
+            5: { hi: "पंचम भाव में चंद्रमा: तीव्र कल्पनाशीलता, रचनात्मक लेखन और सट्टे/ट्रेडिंग में रुचि।", en: "High imagination, creative writing, interest in speculative trading.", ref: [5, 7] },
+            6: { hi: "षष्ठ भाव में चंद्रमा: विचारों में उतार-चढ़ाव, नौकरी में सेवा भाव, स्वास्थ्य के प्रति सचेत रहें।", en: "Fluctuating thoughts, service mindset, need to be health-conscious.", ref: [2, 9] },
+            7: { hi: "सप्तम भाव में चंद्रमा: सौम्य और जीवनसाथी का पूर्ण सहयोग, सार्वजनिक जीवन में लोकप्रिय।", en: "Gentle and cooperative partner, popular in public life.", ref: [3, 10] },
+            8: { hi: "अष्टम भाव में चंद्रमा: अंतर्ज्ञान (Intuition) का विकास, मानसिक संवेदनशीलता, गुप्त रहस्य।", en: "Strong intuition, deep emotional sensitivity, hidden mysteries.", ref: [4, 8] },
+            9: { hi: "नवम भाव में चंद्रमा: धार्मिक झुकाव, भाग्य का सहयोग, उच्च विचारों वाला व्यक्तित्व।", en: "Spiritual inclination, support of fortune, noble thoughts.", ref: [1, 15] },
+            10: { hi: "दशम भाव में चंद्रमा: करियर में निरंतर परिवर्तन या लिक्विड/पब्लिक डीलिंग में बड़ी सफलता।", en: "Dynamic career, massive success in liquid/public-dealing domains.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में चंद्रमा: मित्रों का बड़ा समूह, इच्छाओं की पूर्ति, लिक्विड कैश का प्रवाह।", en: "Large friend circle, fulfillment of desires, steady flow of liquid cash.", ref: [3, 11] },
+            12: { hi: "द्वादश भाव में चंद्रमा: अत्यधिक खर्चे, एकांतप्रिय स्वभाव, सुदूर या विदेशी यात्राएं।", en: "High expenditures, solitary nature, foreign or distant travels.", ref: [6, 12] }
+        },
+        mars: {
+            1: { hi: "प्रथम भाव में मंगल: अदम्य साहसी व्यक्तित्व, ऊर्जावान, नेतृत्व क्षमता, आक्रामक रुख।", en: "Fearless personality, energetic, strong leadership, aggressive stance.", ref: [1, 5] },
+            2: { hi: "द्वितीय भाव में मंगल: तीखी और आक्रामक वाणी, धन कमाने के लिए आक्रामक प्रयास।", en: "Sharp and commanding speech, aggressive efforts for wealth generation.", ref: [2, 4] },
+            3: { hi: "तृतीय भाव में मंगल: महापराक्रमी योग, भाइयों से मतभेद की आशंका परंतु खेल/साहसिक कार्यों में विजय।", en: "Immense courage, victory in sports or daring tasks, sibling conflicts.", ref: [3, 6] },
+            4: { hi: "चतुर्थ भाव में मंगल: भूमि और रियल एस्टेट का बड़ा सुख, स्वभाव में आक्रामकता।", en: "Great success in real estate and property, aggressive domestic behavior.", ref: [1, 7] },
+            5: { hi: "पंचम भाव में मंगल: तकनीकी/इंजीनियरिंग में कुशाग्र बुद्धि, त्वरित निर्णय लेने में माहिर।", en: "Sharp intellect in technical fields, expert in quick decision making.", ref: [2, 8] },
+            6: { hi: "षष्ठ भाव में मंगल: प्रबल शत्रुहंता योग, वाद-विवाद, सेना, पुलिस या प्रतियोगिता में विजय।", en: "Powerful Shatruhanta Yoga, victory in defense, litigation, or competitions.", ref: [5, 13] },
+            7: { hi: "सप्तम भाव में मंगल: मांगलिक प्रभाव, स्वतंत्र स्वभाव का जीवनसाथी, व्यापार में साहसी निर्णय।", en: "Manglik influence, independent-minded partner, bold business moves.", ref: [3, 10] },
+            8: { hi: "अष्टम भाव में मंगल: चोट-चपेट से सावधान रहें, रिसर्च और संकट प्रबंधन (Crisis Management) में कुशल।", en: "Need caution with injuries, expert in research and crisis management.", ref: [9, 14] },
+            9: { hi: "नवम भाव में मंगल: सिद्धांतों पर अडिग रहने वाला, भाग्य के लिए संघर्ष के बाद विजय।", en: "Rigid with principles, victory after initial fortune struggles.", ref: [1, 15] },
+            10: { hi: "दशम भाव में मंगल: कुलदीपक योग, सेना, पुलिस, इंजीनियरिंग या प्रशासनिक पदों पर सर्वोच्च पद।", en: "Kuldeepak Yoga, peak success in defense, engineering, or administration.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में मंगल: रियल एस्टेट या तकनीकी स्रोतों से भारी लाभ, महत्वाकांक्षी।", en: "Huge gains from real estate or technology, highly ambitious.", ref: [3, 11] },
+            12: { hi: "द्वादश भाव में मंगल: अत्यधिक व्यय, ऊर्जा का गलत जगह इस्तेमाल होने से बचें, विदेश से लाभ।", en: "High expenses, need to channelize energy right, foreign benefits.", ref: [4, 12] }
+        },
+        mercury: {
+            1: { hi: "प्रथम भाव में बुध: हाजिरजवाब, गणित और तार्किक क्षमता में बेजोड़।", en: "Witty nature, unmatched mathematical and logical ability.", ref: [1, 5] },
+            2: { hi: "द्वितीय भाव में बुध: व्यापारिक सूझबूझ, तार्किक वाणी से धन कमाने की कला।", en: "Business acumen, art of earning through logical speech.", ref: [2, 4] },
+            3: { hi: "तृतीय भाव में बुध: तकनीकी कौशल, कोडिंग, व्यापारिक सूझबूझ और डेटा एनालिसिस में लाइन बिल्कुल क्लियर है।", en: "Clear pathway in technical skills, coding, business acumen, and data analysis.", ref: [5, 6] },
+            4: { hi: "चतुर्थ भाव में बुध: मित्रों से लाभ, उच्च शिक्षण संस्थानों से जुड़ाव।", en: "Benefits from friends, connection with elite educational institutes.", ref: [3, 7] },
+            5: { hi: "पंचम भाव में बुध: मंत्र साधना में रुचि, कंसल्टेंसी और लेखन में माहिर।", en: "Interest in mantra sadhana, expert in consultancy and writing.", ref: [1, 8] },
+            6: { hi: "षष्ठ भाव में बुध: तर्क-वितर्क में अजेय, वकालत या banking में शानदार करियर।", en: "Invincible in debates, glorious career in law or banking.", ref: [5, 13] },
+            7: { hi: "सप्तम भाव में बुध: कम उम्र में व्यापार में सफलता, समझदार पार्टनर।", en: "Early success in business, smart and practical partner.", ref: [2, 10] },
+            8: { hi: "अष्टम भाव में बुध: खोजी प्रवृत्ति, गुप्त विद्याओं और रहस्यों का विश्लेषण।", en: "Investigative nature, analysis of hidden sciences and mysteries.", ref: [9, 11] },
+            9: { hi: "नवम भाव में बुध: उच्च शिक्षा के लिए विदेश यात्रा, भाग्यशाली लेखक।", en: "Foreign travel for higher education, fortunate writer.", ref: [1, 12] },
+            10: { hi: "दशम भाव में बुध: व्यापार, Management या चार्टर्ड अकाउंटेंट (CA) में शीर्ष सफलता।", en: "Top success in commerce, management, or Chartered Accountancy.", ref: [3, 6] },
+            11: { hi: "एकादश भाव में बुध: शेयर बाजार, ट्रेडिंग और सट्टे से लाभ, बड़े मित्रों का समूह।", en: "Gains from stock markets, trading, and large friend circles.", ref: [5, 11] },
+            12: { hi: "द्वादश भाव में बुध: ई-कॉमर्स, डिजिटल मार्केटिंग और विदेशी व्यापार में सफलता।", en: "Success in e-commerce, digital marketing, and foreign trade.", ref: [4, 15] }
+        },
+        jupiter: {
+            1: { hi: "प्रथम भाव में गुरु: ज्ञान, शिक्षा और ज्ञानार्जन में निरंतरता से भाग्योदय।", en: "Progress through consistent learning and intellectual endeavors.", ref: [1, 3] },
+            2: { hi: "द्वितीय भाव में गुरु: धन-धान्य की प्रचुरता, मीठी और संस्कारी वाणी।", en: "Abundance of wealth, sweet speech, cultural values.", ref: [2, 5] },
+            3: { hi: "तृतीय भाव में गुरु: लेखन, संपादन और संचार कला में विशेष निपुणता।", en: "Excellence in writing, editing, and communication skills.", ref: [4, 6] },
+            4: { hi: "चतुर्थ भाव में गुरु: घरेलू सुख-शांति, उत्तम वाहन और उच्च पारिवारिक सुख।", en: "Domestic peace, excellent vehicles, high family comfort.", ref: [1, 2] },
+            5: { hi: "पंचम भाव में गुरु: उच्च शिक्षा, शोध, ज्योतिष या वित्तीय सलाहकार क्षेत्र में उज्जवल भविष्य।", en: "Bright future in higher education, research, or financial consultancy.", ref: [3, 7] },
+            6: { hi: "षष्ठ भाव में गुरु: सेवा क्षेत्र में सफलता, विवादों का आसानी से निपटारा।", en: "Success in service industry, easy resolution of disputes.", ref: [5, 8] },
+            7: { hi: "सप्तम भाव में गुरु: आदर्श जीवनसाथी, व्यापारिक साझेदार से बड़ा लाभ।", en: "Ideal life partner, massive gains from business partnerships.", ref: [2, 10] },
+            8: { hi: "अष्टम भाव में गुरु: दीर्घायु, गुप्त धन की प्राप्ति, आध्यात्मिक रहस्यों का ज्ञाता।", en: "Longevity, attainment of hidden wealth, knowledge of mysteries.", ref: [9, 13] },
+            9: { hi: "नवम भाव में गुरु: परम भाग्यशाली, धर्म गुरु या प्रोफेसर बनने के योग।", en: "Extremely fortunate, potential to become a spiritual leader or professor.", ref: [1, 7] },
+            10: { hi: "दशम भाव में गुरु: कार्यक्षेत्र में बड़ा सम्मान, न्यायप्रिय और प्रतिष्ठित करियर।", en: "Immense respect at workplace, righteous and prestigious career.", ref: [2, 11] },
+            11: { hi: "एकादश भाव में गुरु: बड़े भाई-बहनों का सहयोग, इच्छाओं की सहज पूर्ति।", en: "Support from elder siblings, effortless fulfillment of desires.", ref: [3, 14] },
+            12: { hi: "द्वादश भाव में गुरु: मोक्ष की राह, दान-पुण्य में रुचि, सात्विक जीवन।", en: "Path to liberation, inclination towards charity, pious life.", ref: [6, 15] }
+        },
+        venus: {
+            1: { hi: "प्रथम भाव में शुक्र: अति सुंदर और चुंबकीय व्यक्तित्व, कला, media और फैशन में जबरदस्त रुचि।", en: "Highly charming personality, deep interest in arts, media, and fashion.", ref: [1, 2] },
+            2: { hi: "द्वितीय भाव में शुक्र: रत्नों, आभूषणों और ऐश्वर्य का सुख, अत्यंत मीठी और प्रभावी वाणी।", en: "Comforts of luxuries, jewelry, and highly sweet and impactful speech.", ref: [2, 3] },
+            3: { hi: "तृतीय भाव में शुक्र: ललित कलाओं, संगीत और अभिनय में रुचि, यात्राओं से आनंद और लाभ।", en: "Inclination towards fine arts, music, acting, and blissful journeys.", ref: [3, 5] },
+            4: { hi: "चतुर्थ भाव में शुक्र: आलीशान मकान, लक्ज़री गाड़ियों और भौतिक सुखों से परिपूर्ण जीवन।", en: "Life full of luxury cars, premium housing, and material comfort.", ref: [1, 6] },
+            5: { hi: "पंचम भाव में शुक्र: तीव्र रचनात्मक बुद्धि, मनोरंजन उद्योग या कलात्मक क्षेत्रों में उच्च सफलता।", en: "Highly creative intellect, high success in entertainment or artistic fields.", ref: [2, 7] },
+            6: { hi: "षष्ठ भाव में शुक्र: विरोधियों से शांतिप्रिय तरीके से निपटारा, फैशन या हॉस्पिटैलिटी में करियर।", en: "Peaceful resolution of conflicts, potential career in fashion or hospitality.", ref: [5, 8] },
+            7: { hi: "सप्तम भाव में शुक्र: अत्यंत सुंदर, वफादार और समृद्ध जीवनसाथी।", en: "Highly attractive, loyal, and wealthy partner.", ref: [1, 10] },
+            8: { hi: "अष्टम भाव में शुक्र: गुप्त धन प्राप्ति, अचानक विरासत का सुख, वैराग्य और भोग का अनूठा संतुलन।", en: "Attainment of hidden wealth, inheritance gains, unique balance of luxury.", ref: [9, 11] },
+            9: { hi: "नवम भाव में शुक्र: भाग्यशाली जीवन, धार्मिक और सांस्कृतिक यात्राओं से ख्याति प्राप्ति।", en: "Fortunate life, fame through cultural and spiritual travels.", ref: [3, 12] },
+            10: { hi: "दशम भाव में शुक्र: ग्लैमर, मीडिया, सिनेमा, होटल मैनेजमेंट या लग्जरी ब्रांड्स में शीर्ष करियर।", en: "Top-tier career in glamour, media, cinema, hotel management, or luxury brands.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में शुक्र: महिला मित्रों से विशेष सहयोग, विलासिता के साधनों से भारी धन लाभ।", en: "Gains from female networks, huge income via luxury domains.", ref: [1, 14] },
+            12: { hi: "द्वादश भाव में शुक्र: शयन सुख, विदेशी विलासिता पर भारी खर्च, अंतरराष्ट्रीय स्तर पर प्रसिद्धि।", en: "Foreign luxuries, high standard of comfort, international fame.", ref: [6, 15] }
+        },
+        saturn: {
+            1: { hi: "प्रथम भाव में शनि: अत्यंत गंभीर, अनुशासित और धीर-गंभीर व्यक्तित्व, जीवन में सफलता संघर्ष के बाद स्थायी।", en: "Highly mature and disciplined, long-lasting success after hard work.", ref: [1, 5] },
+            2: { hi: "द्वितीय भाव में शनि: संचित धन धीरे-धीरे बढ़ता है, वाणी में स्पष्टवादिता और कठोरता।", en: "Accumulated wealth grows slowly, straightforward and realistic speech.", ref: [2, 4] },
+            3: { hi: "तृतीय भाव में शनि: अदम्य धैर्य, कठिन परिश्रम से भाग्य निर्माण, तकनीकी कार्यों में गहरी रुचि।", en: "Immense patience, self-made fortune through grit, interest in technical domains.", ref: [3, 6] },
+            4: { hi: "चतुर्थ भाव में शनि: पैतृक संपत्ति का रखरखाव, जन्मस्थान से दूर करियर निर्माण में सफलता।", en: "Maintenance of ancestral assets, success away from birthplace.", ref: [2, 7] },
+            5: { hi: "पंचम भाव में शनि: तकनीकी या गूढ़ विषयों में गहन अध्ययन, परिपक्व सोच, गंभीर निर्णय।", en: "Deep analytical studies in technical fields, highly mature thinking.", ref: [1, 8] },
+            6: { hi: "षष्ठ भाव में शनि: कोर्ट-कचहरी और शत्रुओं पर पूर्ण विजय, लेबर लॉ, रियल एस्टेट या राजनीति में लाभ।", en: "Absolute victory over litigations, gains in labor law, real estate, or politics.", ref: [5, 13] },
+            7: { hi: "सप्तम भाव में शनि: परिपक्व और वफादार साथी, लॉजिस्टिक व्यापार में लाभ।", en: "Highly loyal and mature partner, gains in logistics.", ref: [3, 10] },
+            8: { hi: "अष्टम भाव में शनि: दीर्घायु योग, रिसर्च, माइंडसेट में गहराई, बीमा या रहस्यों से लाभ।", en: "Longevity, deep investigative mindset, gains from insurance or secrets.", ref: [9, 11] },
+            9: { hi: "नवम भाव में शनि: भाग्य का उदय देर से परंतु ठोस होता है, न्याय और कानून के क्षेत्र में बड़ी सफलता।", en: "Delayed but solid fortune, massive success in law, justice, or philosophy.", ref: [1, 14] },
+            10: { hi: "दशम भाव में शनि: कर्मठ व्यक्तित्व, कंस्ट्रक्शन, माइनिंग, ऑयल, कानून या राजनीति का शीर्ष पद।", en: "Highly industrious, peak positions in construction, mining, oil, or politics.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में शनि: नियमित और स्थायी आय के स्रोत, उम्रदराज और अनुभवी लोगों से बड़ा लाभ।", en: "Steady and permanent sources of income, gains from mature networks.", ref: [5, 11] },
+            12: { hi: "द्वादश भाव में शनि: विदेश में सेटलमेंट के बेहतरीन योग, आध्यात्मिक एकांत, संन्यासी दृष्टिकोण।", en: "Excellent chances for foreign settlement, spiritual solitude, ascetic view.", ref: [4, 15] }
+        },
+        rahu: {
+            1: { hi: "प्रथम भाव में राहु: लीक से हटकर सोचने वाला व्यक्तित्व (Out of box), अपरंपरागत दृष्टिकोण, महत्वाकांक्षी।", en: "Out-of-the-box thinker, unconventional approach, highly ambitious.", ref: [1, 4] },
+            2: { hi: "द्वितीय भाव में राहु: विदेशी भाषाओं या डिजिटल माध्यम से धन लाभ, अनपेक्षित वित्तीय उतार-चढ़ाव।", en: "Gains from foreign languages or digital domains, unexpected financial shifts.", ref: [2, 5] },
+            3: { hi: "तृतीय भाव में राहु: जबरदस्त पराक्रम, डिजिटल मीडिया, आईटी, कोडिंग और Marketing में बेजोड़ सफलता।", en: "Immense courage, unmatched success in digital media, IT, coding, and marketing.", ref: [5, 6] },
+            4: { hi: "चतुर्थ भाव में राहु: जन्मस्थान से दूर आलीशान सुख-सुविधाओं की प्राप्ति, महत्वाकांक्षी घरेलू जीवन।", en: "Acquisition of elite comforts away from birthplace, ambitious lifestyle.", ref: [3, 7] },
+            5: { hi: "पंचम भाव में राहु: स्टॉक मार्केट, क्रिप्टो, ट्रेडिंग और एआई (AI) टेक्नोलॉजी में कुशाग्र एवं खोजी बुद्धि।", en: "Sharp intellect in stock markets, crypto, trading, and AI tech.", ref: [1, 12] },
+            6: { hi: "षष्ठ भाव में राहु: प्रतियोगी परीक्षाओं में अप्रत्याशित सफलता, शत्रुओं को कूटनीति से परास्त करने वाला।", en: "Unexpected success in competitive exams, defeating enemies via diplomacy.", ref: [2, 13] },
+            7: { hi: "सप्तम भाव में राहु: अपरंपरागत पार्टनरशिप, विदेशी या ऑनलाइन व्यापार से असाधारण लाभ।", en: "Unconventional partnerships, extraordinary gains from online/foreign trades.", ref: [3, 10] },
+            8: { hi: "अष्टम भाव में राहु: तंत्र, मंत्र, रिसर्च और डेटा साइंस में गहरी पैठ, अचानक धन लाभ के योग।", en: "Deep insights into occult, research, and data science, sudden windfalls.", ref: [9, 14] },
+            9: { hi: "नवम भाव में राहु: परंपराओं को चुनौती देने वाला, विदेशी यात्राओं से भाग्य निर्माण।", en: "Challenger of orthodoxy, fortune building through foreign travels.", ref: [1, 11] },
+            10: { hi: "दशम भाव में राहु: राजनीति, कॉर्पोरेट गवर्नेंस, डिजिटल ब्रांडिंग में शीर्ष सफलता और प्रभुत्व।", en: "Top success and dominance in politics, corporate governance, and digital branding.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में राहु: सट्टे, लॉटरी, शेयर और क्रिप्टो से अचानक छप्परफाड़ लाभ।", en: "Sudden massive gains from speculations, stocks, and crypto domains.", ref: [5, 11] },
+            12: { hi: "द्वादश भाव में राहु: कन्ट्रीब्यूशन या विदेशी प्रोजेक्ट्स या डिजिटल इंपोर्ट-एक्सपोर्ट से लाभ।", en: "Gains from MNCs, foreign projects, or digital import-export operations.", ref: [4, 15] }
+        },
+        ketu: {
+            1: { hi: "प्रथम भाव में केतु: अंतर्मुखी स्वभाव, आध्यात्मिक दृष्टिकोण, गहरी आत्मिक खोज में लीन।", en: "Introverted nature, deeply spiritual mindset, inclined towards self-discovery.", ref: [1, 5] },
+            2: { hi: "द्वितीय भाव में केतु: धन के प्रति अनासक्ति, गूढ़ विषयों का मर्मज्ञ, कम बोलने वाला।", en: "Detachment from wealth, deep knowledge of hidden texts, concise speech.", ref: [2, 4] },
+            3: { hi: "तृतीय भाव में केतु: मानसिक रूप से अत्यंत साहसी, आध्यात्मिक लेखन और कंप्यूटर नेटवर्किंग में कुशल।", en: "Mentally very courageous, skilled in spiritual writing and computer networking.", ref: [3, 6] },
+            4: { hi: "चतुर्थ भाव में केतु: भौतिक सुखों के बीच भी वैराग्य की भावना, आध्यात्मिक साधना का माहौल।", en: "Feeling of detachment amidst material comforts, spiritual environment.", ref: [1, 7] },
+            5: { hi: "पंचम भाव में केतु: अंतर्ज्ञान (Intuition) बहुत मजबूत, कोडिंग एल्गोरिदम और गुप्त विद्याओं में कुशाग्र।", en: "Extremely strong intuition, sharp in coding algorithms and occult.", ref: [2, 8] },
+            6: { hi: "षष्ठ भाव में केतु: शत्रुओं से बेखौफ, रहस्यमयी बीमारियों या संकटों से कूटनीति से बाहर निकलने वाला।", en: "Fearless of competitors, capability to navigate crisis via spiritual strength.", ref: [5, 13] },
+            7: { hi: "सप्तम भाव में केतु: साझेदारी में अनासक्ति, आध्यात्मिक रूप से झुका हुआ जीवनसाथी।", en: "Detachment in partnerships, spiritually inclined life partner.", ref: [3, 10] },
+            8: { hi: "अष्टम भाव में केतु: मोक्ष का मार्ग, गूढ़ विज्ञान, तंत्र-मंत्र और पराविज्ञान (Parapsychology) का ज्ञाता।", en: "Path to salvation, expert in occult, metaphysics, and deep secrets.", ref: [9, 14] },
+            9: { hi: "नवम भाव में केतु: तीर्थ यात्राओं का शौकीन, उच्च दर्शनशास्त्र (Philosophy) में गहरी रुचि।", en: "Fond of pilgrimages, deep interest in advanced philosophy.", ref: [1, 15] },
+            10: { hi: "दशम भाव में केतु: कार्यक्षेत्र में अलग-थलग रहकर काम करने की प्रवृत्ति, स्वतंत्र सलाहकार (Consultant)।", en: "Tendency to work independently, excellent freelance consultant.", ref: [2, 6] },
+            11: { hi: "एकादश भाव में केतु: सीमित मित्रों का समूह परंतु गहरे संबंध, अप्रत्याशित वित्तीय लाभ।", en: "Limited but deep friend circle, unexpected financial rewards.", ref: [5, 11] },
+            12: { hi: "द्वादश भाव में केतु: परम मोक्ष कारक योग, ध्यान, समाधि और आध्यात्मिक मुक्ति का मार्ग प्रशस्त।", en: "Ultimate Moksha indicator, paves way for meditation and spiritual liberation.", ref: [4, 12] }
+        }
+    };
+
+    function runMateshwariEngine() {
+        const age = parseInt(document.getElementById('userAge').value) || 22;
+        const lang = document.getElementById('userLang').value;
+
+        // ग्रहों के भावों का इनपुट एकत्र करना
+        const planets = {
+            sun: document.getElementById('p_sun').value,
+            moon: document.getElementById('p_moon').value,
+            mars: document.getElementById('p_mars').value,
+            mercury: document.getElementById('p_mercury').value,
+            jupiter: document.getElementById('p_jupiter').value,
+            venus: document.getElementById('p_venus').value,
+            saturn: document.getElementById('p_saturn').value,
+            rahu: document.getElementById('p_rahu').value,
+            ketu: document.getElementById('p_ketu').value
+        };
+
+        // ग्रहों की उच्च/नीच डिग्निटिज एकत्र करना
+        const dignities = {};
+        if (document.getElementById('d_sun_ex').checked) dignities.sun = "exalted";
+        if (document.getElementById('d_sun_de').checked) dignities.sun = "debilitated";
+        if (document.getElementById('d_jupiter_ex').checked) dignities.jupiter = "exalted";
+        if (document.getElementById('d_jupiter_de').checked) dignities.jupiter = "debilitated";
+        if (document.getElementById('d_venus_ex').checked) dignities.venus = "exalted";
+        if (document.getElementById('d_saturn_ex').checked) dignities.saturn = "exalted";
+        if (document.getElementById('d_saturn_de').checked) dignities.saturn = "debilitated";
+
+        let insights = [];
+        let exceptionsAndYogas = [];
+        let referencesSet = new Set();
+
+        const allNinePlanets = ['sun', 'moon', 'mars', 'mercury', 'jupiter', 'venus', 'saturn', 'rahu', 'ketu'];
+
+        // 1. सामान्य 108 भावों का फलादेश चक्र
+        allNinePlanets.forEach(planet => {
+            let housePosition = parseInt(planets[planet]);
+            if (housePosition >= 1 && housePosition <= 12) {
+                let data = PLANETARY_HOUSES_DB[planet][housePosition];
+                if (data) {
+                    insights.push(data[lang]);
+                    if (data.ref) data.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+                }
+            }
+        });
+
+        // 2. अपवाद एवं डिग्निटी इंजन
+        allNinePlanets.forEach(planet => {
+            let status = dignities[planet];
+            if (status && ASTRO_EXCEPTIONS_DB.dignities[planet] && ASTRO_EXCEPTIONS_DB.dignities[planet][status]) {
+                let excData = ASTRO_EXCEPTIONS_DB.dignities[planet][status];
+                exceptionsAndYogas.push(excData[lang]);
+                if (excData.ref) excData.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+            }
+        });
+
+        // 3. महा-योगों का स्वचालित मूल्यांकन
+        // बुधादित्य योग
+        if (parseInt(planets.sun) === parseInt(planets.mercury)) {
+            let yoga = ASTRO_EXCEPTIONS_DB.yogas.budhadityaYoga;
+            exceptionsAndYogas.unshift(yoga[lang]);
+            yoga.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+        }
+        
+        // शश महापुरुष योग
+        if ([1, 4, 7, 10].includes(parseInt(planets.saturn)) && dignities.saturn === "exalted") {
+            let yoga = ASTRO_EXCEPTIONS_DB.yogas.shashaYoga;
+            exceptionsAndYogas.unshift(yoga[lang]);
+            yoga.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+        }
+
+        // मालव्य महापुरुष योग
+        if ([1, 4, 7, 10].includes(parseInt(planets.venus)) && dignities.venus === "exalted") {
+            let yoga = ASTRO_EXCEPTIONS_DB.yogas.malavyaYoga;
+            exceptionsAndYogas.unshift(yoga[lang]);
+            yoga.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+        }
+
+        // विपरीत राजयोग
+        if (parseInt(planets.mars) === 6 || parseInt(planets.saturn) === 8 || parseInt(planets.jupiter) === 12) {
+            let yoga = ASTRO_EXCEPTIONS_DB.yogas.vipreetRajyoga;
+            exceptionsAndYogas.push(yoga[lang]);
+            yoga.ref.forEach(refId => referencesSet.add(ASTRO_TEXTS_DB[refId]));
+        }
+
+        // फलादेश एकीकरण
+        let finalGuidance = [...exceptionsAndYogas, ...insights];
+        let coreLineText = "";
+
+        if (lang === "hi") {
+            coreLineText = age >= 18 
+                ? "युवा विकास फलादेश (18-25 वर्ष): ग्रहीय ऊर्जा वर्तमान में कर्म क्षेत्र को मजबूत कर रही है।" 
+                : "हाई स्कूल फलादेश: इस आयु में भटकाव से बचकर ग्रहीय मैपिंग के अनुसार चुनी गई दिशा जीवन को स्थिर करेगी।";
+        } else {
+            coreLineText = age >= 18 
+                ? "Planetary energies are currently strengthening the professional domains." 
+                : "Choosing the path aligned with planetary mapping now ensures lifelong stability.";
+        }
+
+        // उपाय लॉजिक
+        let remediesText = "";
+        if (lang === "hi") {
+            remediesText = "1. नियमित रूप से माता-पिता का आशीर्वाद लें और सूर्य को अर्घ्य दें।\n2. मंत्र जाप और ध्यान से मानसिक भटकाव दूर करें।";
+        } else {
+            remediesText = "1. Seek blessings from parents daily and offer water to the Sun.\n2. Practice mantra chanting and meditation to remove distraction.";
+        }
+
+        // डोम (DOM) में आउटपुट डालना
+        document.getElementById('resCoreLine').innerText = coreLineText;
+        document.getElementById('resGuidance').innerText = finalGuidance.join("\n\n");
+        document.getElementById('resRemedies').innerText = remediesText;
+
+        // रेफरेंस रेंडर करना
+        const refContainer = document.getElementById('resReferences');
+        refContainer.innerHTML = "";
+        if (referencesSet.size > 0) {
+            referencesSet.forEach(refName => {
+                let span = document.createElement('span');
+                span.className = "reference-tag";
+                span.innerText = refName;
+                refContainer.appendChild(span);
+            });
+        } else {
+            refContainer.innerText = lang === "hi" ? "कोई विशेष संदर्भ ग्रन्थ लागू नहीं" : "No specific references applied";
+        }
+
+        // आउटपुट बॉक्स दिखाना
+        document.getElementById('outputBox').classList.add('active');
+        
+        // स्मूथ स्क्रॉल टू आउटपुट (विशेषकर मोबाइल यूज़र्स के लिए बेहतरीन)
+        document.getElementById('outputBox').scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
